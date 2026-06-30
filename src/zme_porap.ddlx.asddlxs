@@ -1,0 +1,53 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'PO Item',
+  typeNamePlural: 'PO Items'
+}
+annotate entity zp_t071_po with
+{
+
+  @UI.lineItem: [{ position: 5 }]
+  po_id;
+  
+  @UI.lineItem: [{ position: 10 }]
+  CompanyCode;
+  
+   @UI.lineItem: [{ position: 10 }]
+  LType;
+
+  @UI.lineItem: [{ position: 20 }]
+  DocType;
+
+  @UI.lineItem: [{ position: 30 }]
+  Vendor;
+
+  @UI.lineItem: [{ position: 40 }]
+  PurchOrg;
+
+  @UI.lineItem: [{ position: 50 }]
+  PurGroup;
+
+  @UI.lineItem: [{ position: 60 }]
+  Material;
+
+  @UI.lineItem: [{ position: 70 }]
+  Plant;
+
+  @UI.lineItem: [{ position: 80 }]
+  Quantity;
+
+//  @UI.lineItem: [{ position: 90 }]
+//  Unit;
+
+  @UI.lineItem: [{ position: 100 }]
+  Price;
+
+//  @UI.lineItem: [{ position: 110 }]
+//  Currency;
+
+  @UI.lineItem: [{ position: 120 }]
+  PoNumber;
+
+  @UI.hidden: true
+  _Header;
+}

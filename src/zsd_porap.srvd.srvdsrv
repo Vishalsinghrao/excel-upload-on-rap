@@ -1,0 +1,5 @@
+@EndUserText.label: 'service definition for rap excel po'
+define service Zsd_porap {
+  expose zp_t071_pohrd as Head;
+  expose zp_t071_po as Items;
+}

@@ -1,0 +1,31 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for zp_t071_pohrd alias Head
+{
+  use create;
+  use update;
+  use delete;
+
+  use action uploadexcel;
+//  use action refreshData;
+
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Edit;
+  use action Prepare;
+
+  use association _Items { create; with draft; }
+  use action downloadTemplate;
+
+}
+
+define behavior for zp_t071_po alias Items
+{
+  use update;
+  use delete;
+
+  use association _Header { with draft; }
+}

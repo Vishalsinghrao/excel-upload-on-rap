@@ -1,0 +1,78 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'PO Upload',
+  typeNamePlural: 'PO Uploads'
+}
+annotate entity zp_t071_pohrd with
+{
+  @UI.facet: [
+    {
+      id: 'Upload',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Excel Upload',
+      position: 10
+    },
+    {
+      id:              'Template',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Download Template',
+      position:        15,
+      targetQualifier: 'TemplateGroup'
+    },
+    {
+      id: 'Items',
+      purpose: #STANDARD,
+      type: #LINEITEM_REFERENCE,
+      label: 'PO Items',
+      position: 20,
+      targetElement: '_Items'
+    }
+  ]
+
+  @UI.lineItem: [
+   { position: 10 },
+   { type: #FOR_ACTION, dataAction: 'uploadexcel', label: 'Upload Excel' },
+  { type: #FOR_ACTION, dataAction: 'downloadTemplate', label: 'Download Template' }
+  ]
+  @UI.identification: [
+    { position: 10 },
+    { type: #FOR_ACTION, dataAction: 'uploadexcel', label: 'Upload Excel' },
+  { type: #FOR_ACTION, dataAction: 'downloadTemplate', label: 'Download Template' }
+  ]
+  @EndUserText.label: 'Upload ID'
+  UploadId;
+
+  @UI.lineItem: [{ position: 20 }]
+  //  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Filename'
+  Filename;
+
+  //  @UI.lineItem: [{ position: 30 }]
+  //  @UI.identification: [{ position: 30 }]
+  @EndUserText.label: 'Mimetype'
+  Mimetype;
+
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Attachment'
+  Attachment;
+
+  @UI.fieldGroup: [{ qualifier: 'TemplateGroup', position: 10, label: 'Download Template' }]
+  Template;
+
+  @UI.hidden: true
+  Tempname;
+
+  @UI.hidden: true
+  Mimetype1;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+
+  @UI.hidden: true
+  _Items;
+}

@@ -1,0 +1,50 @@
+managed implementation in class zbp_i_t071_pohdr unique;
+strict ( 2 );
+with draft;
+
+
+define behavior for ZI_T071_POHDR alias Head
+implementation in class zbp_i_t071_pohdr unique
+with unmanaged save
+lock master
+total etag LastChangedAt
+//persistent table zt071_pohdr
+draft table zt071_pohdrd
+early numbering
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+
+  action ( features : instance ) uploadexcel result [1] $self;
+  //  static action downloadTemplate;
+  action ( features : instance ) downloadTemplate result [1] $self;
+  //   action refreshData result [1] $self;
+  //  field ( readonly ) Filename, Mimetype;
+
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft action Edit;
+  draft determine action Prepare;
+
+  association _Items { create; with draft; }
+}
+
+define behavior for ZI_T071_POrap alias Items
+with unmanaged save
+//persistent table zt071_porap
+draft table zt071_porapd
+lock dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+
+  field ( readonly ) UploadId;
+  field ( numbering : managed, readonly ) Id;
+
+  association _Header { with draft; }
+}
